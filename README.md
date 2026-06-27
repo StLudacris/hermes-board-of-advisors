@@ -4,6 +4,24 @@ Reusable Hermes skills and Markdown templates for creating a role-based advisory
 
 The board is meant to help a user ask better strategy, product, business, marketing, operations, design, and AI-development questions. It is not a celebrity impersonation system. Named people, books, videos, and articles can become source influences later, but the board itself speaks through practical adviser roles.
 
+## Quick install
+
+For most Hermes users, use the automatic installer:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/scripts/install.sh | bash
+```
+
+This installs both skills and creates starter board files at:
+
+```text
+~/.hermes/projects/board-of-advisors/
+```
+
+After installing, start a new Hermes session or run `/reload-skills` if your interface supports it.
+
+For options like custom board directory, dry run, or board-only install, see [`INSTALL.md`](INSTALL.md).
+
 ## Skills in this repo
 
 ### `hermes-board-of-advisors`
@@ -32,9 +50,9 @@ It provides:
 
 The ingest skill is intentionally separate so a new Hermes server can start with the basic board and only add ingestion when needed.
 
-## Install
+## Manual install
 
-Install the board skill:
+Install the board skill only:
 
 ```bash
 hermes skills install https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/skills/hermes-board-of-advisors/SKILL.md
@@ -46,11 +64,9 @@ Optional: install the ingest skill too:
 hermes skills install https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/skills/hermes-board-ingest/SKILL.md
 ```
 
-After installing, start a new Hermes session or run `/reload-skills` if your interface supports it.
-
 ## Recommended local board location
 
-Each Hermes server can keep its own board files wherever appropriate. A simple default is:
+Each Hermes server can keep its own board files wherever appropriate. The installer uses this default:
 
 ```text
 ~/.hermes/projects/board-of-advisors/
@@ -66,8 +82,6 @@ Each Hermes server can keep its own board files wherever appropriate. A simple d
   sources/
   notes/
 ```
-
-The skill includes templates under `templates/` that can be copied into that local folder.
 
 ## Philosophy
 
