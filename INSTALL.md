@@ -5,7 +5,7 @@ This repo is designed for simple installation on a Hermes Agent server without r
 ## One-command install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/install.sh | bash
 ```
 
 This does three things:
@@ -21,13 +21,13 @@ This does three things:
 ## Install only the board skill
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/scripts/install.sh | bash -s -- --no-ingest
+curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/install.sh | bash -s -- --no-ingest
 ```
 
 ## Choose a custom board directory
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/scripts/install.sh | bash -s -- --board-dir ~/.hermes/projects/my-business-board
+curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/install.sh | bash -s -- --board-dir ~/.hermes/projects/my-business-board
 ```
 
 ## Overwrite existing starter files
@@ -35,13 +35,13 @@ curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors
 By default, the installer keeps existing board files. To replace them with the current templates:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/scripts/install.sh | bash -s -- --overwrite
+curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/install.sh | bash -s -- --overwrite
 ```
 
 ## Preview without changing anything
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/scripts/install.sh | bash -s -- --dry-run
+curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/install.sh | bash -s -- --dry-run
 ```
 
 ## Manual skill install commands
@@ -75,5 +75,5 @@ If local board files exist, Hermes should use them. If they do not, the skill fa
 The one-command installer downloads a shell script from GitHub and runs it. That is convenient, but users should only run it from a repo they trust. To inspect first:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/scripts/install.sh
+curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/install.sh
 ```

@@ -9,7 +9,7 @@ The board is meant to help a user ask better strategy, product, business, market
 For most Hermes users, use the automatic installer:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/install.sh | bash
 ```
 
 This installs both skills and creates starter board files at:
