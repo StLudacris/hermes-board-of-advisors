@@ -1,0 +1,15 @@
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Local/private board material
+.local/
+secrets/
+.env
+*.token
+
+# Python/test caches
+__pycache__/
+.pytest_cache/
