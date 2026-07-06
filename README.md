@@ -12,7 +12,7 @@ For most Hermes users, use the automatic installer:
 curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/install.sh | bash
 ```
 
-This installs both skills and creates starter board files at:
+This installs the board, ingest, and challenge skills and creates starter board files at:
 
 ```text
 ~/.hermes/projects/board-of-advisors/
@@ -50,6 +50,19 @@ It provides:
 
 The ingest skill is intentionally separate so a new Hermes server can start with the basic board and only add ingestion when needed.
 
+### `hermes-challenge`
+
+An optional companion skill for challenging ideas, plans, decisions, workflows, features, strategies, or implementations before committing effort.
+
+It provides:
+
+- light challenge mode for quick decisions,
+- board-aware challenge mode for cross-domain strategic questions,
+- implementation challenge mode for actions with side effects,
+- explicit permission gates before writes, deployments, deletes, installs, or other changes.
+
+The challenge skill is separate from the board skill because not every challenge needs adviser perspectives, but it composes with the board when multiple lenses are useful.
+
 ## Manual install
 
 Install the board skill only:
@@ -62,6 +75,12 @@ Optional: install the ingest skill too:
 
 ```bash
 hermes skills install https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/skills/hermes-board-ingest/SKILL.md
+```
+
+Optional: install the challenge skill too:
+
+```bash
+hermes skills install https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/skills/hermes-challenge/SKILL.md
 ```
 
 ## Recommended local board location

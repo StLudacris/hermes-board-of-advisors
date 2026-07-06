@@ -8,6 +8,7 @@ RAW_BASE="https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}
 HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"
 BOARD_DIR="${BOARD_DIR:-$HERMES_HOME/projects/board-of-advisors}"
 INSTALL_INGEST="${INSTALL_INGEST:-1}"
+INSTALL_CHALLENGE="${INSTALL_CHALLENGE:-1}"
 OVERWRITE="${OVERWRITE:-0}"
 DRY_RUN="${DRY_RUN:-0}"
 
@@ -15,14 +16,15 @@ usage() {
   cat <<'USAGE'
 Hermes Board of Advisors installer
 
-Installs the Hermes Board of Advisors skill and creates starter local board files.
+Installs the Hermes Board of Advisors skills and creates starter local board files.
 
 Usage:
   bash scripts/install.sh [options]
 
 Options:
   --board-dir PATH       Board directory to create. Default: ~/.hermes/projects/board-of-advisors
-  --no-ingest           Install only the core board skill, not the optional ingest skill
+  --no-ingest           Do not install the optional ingest skill
+  --no-challenge        Do not install the optional challenge/preflight skill
   --overwrite           Overwrite existing board/adviser template files
   --dry-run             Print actions without changing files or installing skills
   -h, --help            Show this help
@@ -31,6 +33,7 @@ Environment variables:
   HERMES_HOME           Hermes home directory. Default: ~/.hermes
   BOARD_DIR             Board directory. Default: $HERMES_HOME/projects/board-of-advisors
   INSTALL_INGEST        1 or 0. Default: 1
+  INSTALL_CHALLENGE     1 or 0. Default: 1
   OVERWRITE             1 or 0. Default: 0
   BRANCH                Git branch/tag to install from. Default: main
 USAGE
@@ -56,6 +59,10 @@ while [ $# -gt 0 ]; do
       ;;
     --no-ingest)
       INSTALL_INGEST=0
+      shift
+      ;;
+    --no-challenge)
+      INSTALL_CHALLENGE=0
       shift
       ;;
     --overwrite)
@@ -126,6 +133,9 @@ install_skill "${RAW_BASE}/skills/hermes-board-of-advisors/SKILL.md"
 if [ "$INSTALL_INGEST" = "1" ]; then
   install_skill "${RAW_BASE}/skills/hermes-board-ingest/SKILL.md"
 fi
+if [ "$INSTALL_CHALLENGE" = "1" ]; then
+  install_skill "${RAW_BASE}/skills/hermes-challenge/SKILL.md"
+fi
 
 run mkdir -p "$BOARD_DIR/advisers" "$BOARD_DIR/sources/articles" "$BOARD_DIR/sources/youtube" "$BOARD_DIR/sources/books" "$BOARD_DIR/sources/notes" "$BOARD_DIR/notes"
 
@@ -156,6 +166,6 @@ if [ "$INSTALL_INGEST" = "1" ]; then
 fi
 
 log ""
-log "Success: Hermes Board of Advisors installed."
+log "Success: Hermes Board of Advisors skills installed."
 log "Board files: $BOARD_DIR"
 log "Next: start a new Hermes session or run /reload-skills if your interface supports it."

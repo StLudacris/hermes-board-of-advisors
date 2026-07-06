@@ -8,11 +8,12 @@ This repo is designed for simple installation on a Hermes Agent server without r
 curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/install.sh | bash
 ```
 
-This does three things:
+This does four things:
 
 1. installs the `hermes-board-of-advisors` skill,
 2. installs the optional `hermes-board-ingest` skill,
-3. creates starter board Markdown files at:
+3. installs the optional `hermes-challenge` skill,
+4. creates starter board Markdown files at:
 
 ```text
 ~/.hermes/projects/board-of-advisors/
@@ -21,7 +22,7 @@ This does three things:
 ## Install only the board skill
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/install.sh | bash -s -- --no-ingest
+curl -fsSL https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/install.sh | bash -s -- --no-ingest --no-challenge
 ```
 
 ## Choose a custom board directory
@@ -58,6 +59,12 @@ Optional ingest skill:
 hermes skills install https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/skills/hermes-board-ingest/SKILL.md
 ```
 
+Optional challenge skill:
+
+```bash
+hermes skills install https://raw.githubusercontent.com/StLudacris/hermes-board-of-advisors/main/skills/hermes-challenge/SKILL.md
+```
+
 ## After installation
 
 Start a new Hermes session or run `/reload-skills` if your interface supports it.
@@ -66,6 +73,7 @@ Then ask:
 
 ```text
 Ask the board: should I launch this offer?
+Challenge this launch plan before I build it.
 ```
 
 If local board files exist, Hermes should use them. If they do not, the skill falls back to its built-in default adviser definitions.
